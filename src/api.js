@@ -17,6 +17,8 @@ import { testConnection } from './libraries/DBConnection.js';
 import { theIPAddress, port } from './libraries/netConfig.js';
 // Main router for the API
 import routerApi from './routes/index.js';
+// Router for the API documentation (/docs and /openapi.yaml)
+import docsRouter from './routes/docsRouter.js';
 // import the configuration module
 import { config } from './config/config.js';
 
@@ -86,6 +88,10 @@ setupAssociations();
 // Test database connection
 // Call the function to ensure the database connection is working
 testConnection();
+
+// Serve the API documentation at the server root (outside /api/v1):
+// GET /docs (Scalar API Reference) and GET /openapi.yaml (specification)
+api.use(docsRouter);
 
 // Initialize the main router
 // Set up API routes

@@ -10,6 +10,7 @@
     "dev-dep": "npm install && npm install nodemon morgan eslint eslint-config-prettier eslint-plugin-prettier prettier --save-dev -D",
     "env-var": "cp ./env/.envExample ./.env && echo \"environment variables injected\"",
     "test": "echo \"Error: no test specified\" && exit 1",
+    "docs:lint": "npx --yes @redocly/cli@2.87.0 lint docs/openapi.yaml",
     "migrations:generate": "sequelize-cli migration:generate --options-path .sequelizerc.cjs --name",
     "migrations:run": "sequelize-cli db:migrate --options-path .sequelizerc.cjs",
     "migrations:revert": "sequelize-cli db:migrate:undo --options-path .sequelizerc.cjs",
@@ -29,6 +30,7 @@
   "license": "MIT",
   "dependencies": {
     "@hapi/boom": "^10.0.1",
+    "@scalar/express-api-reference": "^0.10.47",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
